@@ -1,0 +1,7 @@
+[package]
+name = "maze"
+version = "0.1.0"
+edition = "2024"
+
+# The rules of the game, engine-independent: no dependencies.
+[dependencies]

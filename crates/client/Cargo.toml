@@ -1,0 +1,39 @@
+[package]
+name = "client"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "aga-maze"
+path = "src/main.rs"
+
+[features]
+default = ["dev"]
+# Links Bevy dynamically, which makes a rebuild fast. A shipped build leaves it out.
+dev = ["bevy/dynamic_linking", "bevy/debug"]
+
+[dependencies]
+# Only what is used: feature groups like `2d` pull in animation, gizmos, post-processing, gamepads.
+bevy = { version = "0.20.1", default-features = false, features = [
+    "std",
+    "async_executor",
+    "multi_threaded",
+    "bevy_log",
+    "bevy_asset",
+    "bevy_state",
+    "bevy_window",
+    "bevy_winit",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_sprite",
+    "bevy_sprite_render",
+    "png",
+    "bevy_text",
+    "default_font",
+    "bevy_audio",
+    "mp3",
+] }
+maze = { path = "../maze" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["x11", "wayland"] }
